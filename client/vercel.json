@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://talentorbit-e3bd2.containers.snapdeploy.app/api/$1"
+    }
+  ]
+}
