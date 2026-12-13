@@ -1,3 +1,4 @@
+
 import { FormEvent, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../components/layout/AuthLayout";
@@ -25,31 +26,70 @@ export default function Login() {
     event.preventDefault();
     setServerError("");
 
-    // 1. check the form in the browser
     const newErrors = {
       email: emailError(email),
       password: password ? "" : "Password is required",
     };
+
     setErrors(newErrors);
     if (!isValid(newErrors)) return;
 
-    // 2. ask the backend to log in
     setSubmitting(true);
+
     try {
       const user = await login(email.trim(), password);
-      // 3. go to the page the user wanted (if their role may open it) or their own dashboard
       const from = (location.state as { from?: string } | null)?.from;
-      navigate(from && canVisit(user.role, from) ? from : homePathForRole(user.role), { replace: true });
+
+      navigate(
+        from && canVisit(user.role, from)
+          ? from
+          : homePathForRole(user.role),
+        { replace: true }
+      );
     } catch (err) {
       setServerError((err as Error).message);
       setSubmitting(false);
     }
   }
 
+  function fillDemo(email: string, password: string) {
+    setEmail(email);
+    setPassword(password);
+    setServerError("");
+    setErrors({ email: "", password: "" });
+  }
+
   return (
     <AuthLayout>
       <h1>Welcome back</h1>
       <p className="muted">Sign in to continue to TalentOrbit.</p>
+
+      <div style={{
+        display: "flex",
+        gap: "8px",
+        marginBottom: "16px"
+      }}>
+        <Button
+          type="button"
+          onClick={() => fillDemo("hr@talentorbit.test", "Hr@12345")}
+        >
+          HR
+        </Button>
+
+        <Button
+          type="button"
+          onClick={() => fillDemo("manager@talentorbit.test", "Manager@123")}
+        >
+          Manager
+        </Button>
+
+        <Button
+          type="button"
+          onClick={() => fillDemo("employee@talentorbit.test", "Employee@123")}
+        >
+          Employee
+        </Button>
+      </div>
 
       <form onSubmit={handleSubmit} noValidate>
         {serverError && <Alert type="error">{serverError}</Alert>}
@@ -63,6 +103,7 @@ export default function Login() {
           error={errors.email}
           placeholder="you@company.com"
         />
+
         <TextField
           label="Password"
           type="password"
