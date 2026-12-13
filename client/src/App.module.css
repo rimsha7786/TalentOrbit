@@ -1,0 +1,44 @@
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 4rem var(--space);
+}
+
+.title {
+  margin: 0;
+  font-size: 2.5rem;
+  color: var(--color-primary);
+}
+
+.tagline {
+  margin: 0.25rem 0 2rem;
+  color: var(--color-muted);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid #dcd9f5;
+  border-radius: var(--radius);
+  padding: var(--space) 1.5rem;
+}
+
+.cardTitle {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.ok {
+  color: var(--color-success);
+  background: var(--color-success-bg);
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.bad {
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
